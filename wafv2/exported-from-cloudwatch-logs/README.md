@@ -12,7 +12,7 @@ In this situation, CloudWatch Logs inject a timestamp in the format of [ISO 8601
 
 In this example above, `2022-12-11T06:59:52.635Z` was injected by CloudWatch Logs during the export process. It means it is not just a JSON log anymore.
 
-In this repository you will see instructions to parse this "exported" log files and remove this extra timestamp. After that it will a standard WAF log.
+In this repository you will see instructions to parse this "exported" log files and remove this extra timestamp. After that it is a standard WAF log.
 
 ## Steps
 
@@ -28,7 +28,7 @@ In this step you will create a table with just two columns, the CloudWatch times
 
 ```sql
 CREATE EXTERNAL TABLE waf_logs_from_cw (
-    timestamp STRING,
+    `timestamp` STRING,
     original_log STRING
 )
 ROW FORMAT SERDE      'com.amazonaws.glue.serde.GrokSerDe'
@@ -41,10 +41,10 @@ LOCATION              's3://<YOUR-BUCKET-NAME>/exported/';
 ## Create another table with just original log data
 
 In this step you will create another table that contains only the original WAF log. In this example it is filtering by a specific date.  
-At this point it will copy your log data, so it will increase your bucket storage usage.  
-The bucket location where it will store this new files must be an empty location.
+At this point it copies your log data, so it increases your bucket storage usage.  
+The bucket location where it will store these new files must be an empty location.
 
-This step can take a long time, it will depends on the amount of your data. Keep in mind that Athena has a standard timeout of 30 minutes for queries.
+This step can take a long time, it depends on the amount of your data. Keep in mind that Athena has a standard timeout of 30 minutes for queries.
 
 ```sql
 CREATE TABLE ctas_unpartitioned

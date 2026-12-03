@@ -11,3 +11,4 @@ This repository has instruction to create table using minute level partition sch
 
 * [Create table](/wafv2/direct-to-s3/create-table.sql)
 * [Query](/wafv2/direct-to-s3/queries.sql)
+Always filter the partition column `date` with a half-open range in the full format, for example `date >= '2026/01/30/00/00' AND date < '2026/01/31/00/00'`. Without a filter, Athena projects one partition per minute since the start date of the table and the query does not finish.
