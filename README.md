@@ -25,6 +25,9 @@ If you have requirement for a different partition, please open an issue and let'
 
 * [AWS WAF v2](/wafv2/)
 * [Route 53 Resolver](/route53-resolver/)
+* [VPC Flow Logs](/vpc-flow-logs/)
+* [Transit Gateway Flow Logs](/tgw-flow-logs/)
+* [AWS Network Firewall](/network-firewall/)
 
 
 ## Security
@@ -34,7 +37,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) for more information.
 
 ## License
 
-This library is licensed under the GPL-3.0 License. See the [LICENSE](LICENSE) file.
+This project is licensed under the GNU General Public License v3.0 only (SPDX: `GPL-3.0-only`). See the [LICENSE](LICENSE) file.
 
 
 ## Disclaimer
